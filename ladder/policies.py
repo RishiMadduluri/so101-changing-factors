@@ -13,9 +13,9 @@ DEVICE = os.environ.get("LADDER_DEVICE") or ("mps" if torch.backends.mps.is_avai
 
 class ACT:
     """My ACT checkpoint: 52M-parameter transformer trained for 25,000 steps on the 50 real demos."""
-    def __init__(self):
+    def __init__(self, path=ACT_PATH):
         from evaluate import Policy
-        self.p = Policy(ACT_PATH, DEVICE); f = self.p.net.predict_action_chunk
+        self.p = Policy(path, DEVICE); f = self.p.net.predict_action_chunk
         def one(b):                                                                  # batched ACT on Apple's GPU (MPS) silently returns wrong joint commands, up to 29 deg off
             assert DEVICE != "mps" or b["observation.state"].shape[0] == 1, "ACT on MPS must run one observation at a time"; return f(b)
         self.p.net.predict_action_chunk = one
@@ -70,11 +70,21 @@ class Oracle:
         self.g = g
     def start(self, world):
         g, b = self.g, world.brick; cost = [np.hypot(*(g.B[e, 1:3] - b[:2])) + .0006 * abs((g.B[e, 3] - b[2] + 45) % 90 - 45) for e in g.SRC]
-        r = np.random.default_rng(0); X, _ = g.retarget(g.SRC[int(np.argmin(cost))], b, r); self.q = X
+        r = np.random.default_rng(0); X, _ = g.retarget(g.SRC[int(np.argmin(cost))], b, r); self.q, self.last = X, X[-1]                      # hold this demo's own final pose once it ends
     def __call__(self, x, front, wrist):
         c, self.q = self.q[:100], self.q[100:]
-        if len(c) < 100: self.last = c[-1] if len(c) else self.last; c = np.concatenate([c, np.repeat(self.last[None], 100 - len(c), 0)])
+        if len(c) < 100: c = np.concatenate([c, np.repeat(self.last[None], 100 - len(c), 0)])
         return c
 
 
-POLICIES = dict(act=ACT, knn=lambda: Lookup("z"), knn_global=lambda: Lookup("g"), oracle=Oracle, **{k: (lambda k=k: Diffusion(os.environ["CKPT_" + k.upper()])) for k in ("dp_real", "dp_aug")})
+class Blind:
+    """Control added after the main run: never looks. Replays the one demo whose brick placement is closest to the average placement."""
+    def __init__(self):
+        import generate as g
+        e = int(g.SRC[np.hypot(*(g.B[g.SRC, 1:3] - g.B[g.SRC, 1:3].mean(0)).T).argmin()]); self.X = np.asarray(g.E[e][0], np.float32)
+    def start(self, world): self.t = 0
+    def __call__(self, x, front, wrist): i = np.minimum(np.arange(self.t, self.t + 100), len(self.X) - 1); self.t += 100; return self.X[i]
+
+
+POLICIES = dict(act=ACT, blind=Blind, knn=lambda: Lookup("z"), knn_global=lambda: Lookup("g"), oracle=Oracle, **{k: (lambda k=k: Diffusion(os.environ["CKPT_" + k.upper()])) for k in ("dp_real", "dp_aug")},
+                **{k: (lambda k=k: ACT(os.environ["CKPT_" + k.upper()])) for k in ("act_seed2", "act_aug", "act_light")})

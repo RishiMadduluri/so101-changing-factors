@@ -17,7 +17,7 @@ base64 -d <<'C' | tar xz
 $CODE
 C
 export MUJOCO_GL=\${MUJOCO_GL:-egl} EGL_PLATFORM=surfaceless PYTHONPATH=\$P:\$SRC/pylibs2:\$L/pylibs PYTHONDONTWRITEBYTECODE=1 PYTHONUNBUFFERED=1 OMP_NUM_THREADS=\${SLURM_CPUS_PER_TASK:-1} HF_HUB_OFFLINE=1 LADDER_DEVICE=\${LADDER_DEVICE:-cpu} SO101_DATA=\$SRC/realhf
-export ACT_CKPT=/pub/\$USER/runs/outputs/train/act_so101_block_in_bowl/checkpoints/025000/pretrained_model CKPT_DP_REAL=\$L/train/dp_real/checkpoints/last/pretrained_model CKPT_DP_AUG=\$L/train/dp_aug/checkpoints/last/pretrained_model
+export ACT_CKPT=/pub/\$USER/runs/outputs/train/act_so101_block_in_bowl/checkpoints/025000/pretrained_model CKPT_DP_REAL=\$L/train/dp_real/checkpoints/040000/pretrained_model CKPT_DP_AUG=\$L/train/dp_aug/checkpoints/040000/pretrained_model CKPT_ACT_SEED2=\$L/train/act_seed2/checkpoints/025000/pretrained_model CKPT_ACT_AUG=\$L/train/act_aug/checkpoints/025000/pretrained_model CKPT_ACT_LIGHT=\$L/train/act_light/checkpoints/025000/pretrained_model
 mkdir -p twin_snapshot/{results,data}; ln -sfn \$SRC/code/assets twin_snapshot/assets; cp \$SRC/code/data/{brick_start.npy,tracks_front.npz} twin_snapshot/data/; cp \$SRC/code/results/{camera_front,camera_wrist,sysid,table,replay}.json twin_snapshot/results/; ln -sfn \$L/data data; echo "=== \$(date) \$(hostname) $STAGE $*"
 S
 case $STAGE in
