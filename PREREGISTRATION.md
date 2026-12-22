@@ -79,3 +79,8 @@ Everything is simulation. The ladder measures how policies respond to shifts ins
 
 - **The augmented Diffusion Policy succeeds unshifted: 162/180.** Under the rule above it gets the full ladder: same settings, same 180 starts, same seeds. Its runs were submitted a few minutes before this note was committed, and none of their results had been looked at. It was trained with LeRobot's standard image augmentation and the ACT checkpoint was not, so it is not a pure comparison of policy types.
 - The three ACT retrainings are complete, 180 attempts at every setting. The seed run, which was meant as a control, scores 59/180 unshifted against 153/180 for my checkpoint. The main ACT curves therefore describe one trained checkpoint, not ACT in general, and the results say so.
+
+**Dec 22, 8:00 am, after the augmented Diffusion Policy ladder finished.**
+
+- Correction: the augmented Diffusion Policy scored **165/180** unshifted, not the 162 written above, which was a counting mistake. Two repeats of the unshifted setting gave the same outcome on every trial.
+- The "physics ceiling" is not a true ceiling for added payload: Diffusion Policy beats it at 400 to 850 g. The figures and text now call it a scripted controller.

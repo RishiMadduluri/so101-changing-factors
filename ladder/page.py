@@ -15,7 +15,7 @@ def measured(a, k, c):
 
 
 def main(src=ROOT / "results/summary.json", out=ROOT / "site/index.html"):
-    S = json.loads(Path(src).read_text()); P = [p for p in [*LOOK, "oracle"] if p in S]; name = lambda p: LOOK[p] if p in LOOK else ("Physics ceiling", "#a3a9b4")                                                    # noqa: E731
+    S = json.loads(Path(src).read_text()); P = [p for p in [*LOOK, "oracle"] if p in S]; name = lambda p: LOOK[p] if p in LOOK else ("Scripted controller", "#a3a9b4")                                                    # noqa: E731
     D = dict(axes=[dict(key=a.key, name=a.name, rungs=[f"{v:g}" for v in a.rungs], labels=[label(a.key, v) for v in a.rungs], measured=[measured(a, k, c) for k, c in enumerate(S["act"]["axes"][a.key]["cells"])]) for a in AXES],
              policies=[dict(name=name(p)[0], color=name(p)[1], dash=p in ("dp_aug", "oracle"), n=S[p]["base"]["n"], axes={k: [{q: c[q] for q in ("k", "n", "rate", "lo", "hi")} for c in v["cells"]] for k, v in S[p]["axes"].items()}) for p in P])
     h = (ROOT / "site/template.html").read_text(); w = (ROOT / "site/words.html").read_text() if (ROOT / "site/words.html").exists() else ""
