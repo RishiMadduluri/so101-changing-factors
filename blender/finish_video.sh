@@ -7,4 +7,4 @@ for k in $(seq 1 2400); do
   [ $ok = 1 ] && break; sleep 15
 done
 [ $ok = 1 ] || { echo "renders incomplete"; exit 1; }
-sleep 5; nice .venv/bin/python -m ladder.video renders/story.json site/demo.mp4 && nice ffmpeg -v error -y -ss 7 -i site/demo.mp4 -frames:v 1 -q:v 2 site/poster.jpg && echo done
+sleep 5; nice .venv/bin/python -m ladder.video renders/story.json site/demo.mp4 && nice ffmpeg -v error -y -ss 12 -i site/demo.mp4 -frames:v 1 -q:v 2 site/poster.jpg && echo done

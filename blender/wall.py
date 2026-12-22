@@ -55,7 +55,7 @@ c = bpy.data.cameras.new("c"); cam = bpy.data.objects.new("c", c); S.collection.
 ease = lambda t: (t := min(max(t, 0), 1)) * t * (3 - 2 * t)                          # noqa: E731
 def camera(u):
     """u in 0..1 over the shot. push: starts close on the first arms, then pulls back to show all 56."""
-    far, look, lens = Vector((1.50, -8.2, 7.6)), mid + Vector((-.02, -.10, 0)), 52
+    far, look, lens = Vector((1.50, -8.2, 7.6)), mid + Vector((-.02, -.10, 0)), 44
     if K["cam"] == "push": e = ease(u * 1.35); p = Vector((.55, -.95 , .62)).lerp(far, e); l = Vector((.10, -.02, .09)).lerp(look, e); ln = 42 + (lens - 42) * e
     else: p, l, ln = far, look, lens
     cam.location = p; cam.rotation_euler = (l - p).to_track_quat("-Z", "Y").to_euler(); c.lens = ln
