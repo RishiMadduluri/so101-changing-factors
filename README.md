@@ -1,4 +1,4 @@
-# SO-101 Shift Ladder
+# SO-101 Changing Factors
 
 **How far can you push one thing before a robot policy breaks?**
 
