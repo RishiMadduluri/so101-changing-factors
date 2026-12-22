@@ -1,6 +1,6 @@
 """The whole ladder in one shot: 8 rows (what changed) x 7 columns (how far), every arm replaying a recorded rollout.
 blender -b -P blender/wall.py -- <wall.npz> <out_dir> key=value ...    keys: frames=0:450:3 size=1920x1080 samples=32 cam=wide|low|push scale=1
-wall.npz comes from ladder.record.save with 56 runs in row order; tiles turn green or red from the recorded outcome."""
+wall.npz comes from ladder.record.save with 56 runs in row order; tiles turn blue (brick in the bowl) or amber (failed) from the recorded outcome."""
 import math, os, sys
 import bpy, numpy as np
 from mathutils import Quaternion, Vector
@@ -45,7 +45,7 @@ for j in range(56):
     for me, _ in ME: o = bpy.data.objects.new("p", me); S.collection.objects.link(o); o.rotation_mode = "QUATERNION"; objs.append(o)
     cells.append(dict(o=objs, off=np.array([ox - CX, oy - CY, 0]), pos=D[f"pos{run}"], quat=D[f"quat{run}"], ok=str(D["runs"][run]).split("|")[1] == "True", col=tile(ox, oy, base), base=base))
 for r, n in enumerate(ROWS): text(n, -.36, -r * PY, .105)
-text("as trained", 0, .40, .075, 0, "CENTER"); text("pushed further  \u2192", 3 * PX, .40, .075, 0, "CENTER"); text("furthest", 6 * PX, .40, .075, 0, "CENTER")
+text("as trained", 0, .42, .115, 0, "CENTER"); text("pushed further  \u2192", 3 * PX, .42, .115, 0, "CENTER"); text("furthest", 6 * PX, .42, .115, 0, "CENTER")
 me = bpy.data.meshes.new("fl"); me.from_pydata([(-40, -40, T), (40, -40, T), (40, 40, T), (-40, 40, T)], [], [(0, 1, 2, 3)]); me.materials.append(M["floor"]); S.collection.objects.link(bpy.data.objects.new("fl", me))
 w = bpy.data.worlds.new("w"); S.world = w; w.use_nodes = True; B = w.node_tree.nodes["Background"]; B.inputs[0].default_value = (.75, .80, .88, 1); B.inputs[1].default_value = .55
 mid = Vector((3 * PX - .25, -3.5 * PY, T))
@@ -55,12 +55,12 @@ c = bpy.data.cameras.new("c"); cam = bpy.data.objects.new("c", c); S.collection.
 ease = lambda t: (t := min(max(t, 0), 1)) * t * (3 - 2 * t)                          # noqa: E731
 def camera(u):
     """u in 0..1 over the shot. push: starts close on the first arms, then pulls back to show all 56."""
-    far, look, lens = Vector((1.55, -7.9, 5.6)), mid + Vector((0, .05, 0)), 50
+    far, look, lens = Vector((1.50, -8.2, 7.6)), mid + Vector((-.02, -.10, 0)), 52
     if K["cam"] == "push": e = ease(u * 1.35); p = Vector((.55, -.95 , .62)).lerp(far, e); l = Vector((.10, -.02, .09)).lerp(look, e); ln = 42 + (lens - 42) * e
     else: p, l, ln = far, look, lens
     cam.location = p; cam.rotation_euler = (l - p).to_track_quat("-Z", "Y").to_euler(); c.lens = ln
 S.render.image_settings.file_format = "JPEG"; S.render.image_settings.quality = 95
-lo, hi, st = map(int, K["frames"].split(":")); GOOD, BAD = np.array([.05, .50, .20]), np.array([.62, .055, .035])
+lo, hi, st = map(int, K["frames"].split(":")); GOOD, BAD = np.array([.10, .36, .78]), np.array([.92, .50, .06])
 for f in range(lo, hi, st):
     p = f"{OUT}/{f // 3:04d}.jpg"; g = min(f, 449)
     if os.path.exists(p): continue

@@ -1,0 +1,86 @@
+{
+ "verdicts": {
+  "H1": {
+   "parts": [
+    false,
+    false
+   ],
+   "holds": false,
+   "holds_in_resamples": [
+    0.0,
+    0.0
+   ]
+  },
+  "H2": {
+   "parts": [
+    false
+   ],
+   "holds": false,
+   "holds_in_resamples": [
+    0.0
+   ]
+  },
+  "H3": {
+   "parts": [
+    false,
+    true
+   ],
+   "holds": false,
+   "holds_in_resamples": [
+    0.0,
+    1.0
+   ]
+  },
+  "H4": {
+   "parts": [
+    false
+   ],
+   "holds": false,
+   "holds_in_resamples": [
+    0.0
+   ]
+  }
+ },
+ "numbers": {
+  "cliff": {
+   "position": 0.23333333333333334,
+   "rotation": 0.16666666666666669,
+   "camera": 0.24999999999999997,
+   "light": 0.6111111111111112,
+   "colour": 0.20000000000000007
+  },
+  "half_in_rungs": {
+   "act position": 2.13,
+   "act rotation": 4.65,
+   "act camera": 4.65,
+   "act light": 4.43,
+   "act colour": 3.1,
+   "act payload": 2.79,
+   "act calibration": 3.91,
+   "act start": 2.59,
+   "knn position": 4.06,
+   "knn rotation": 7.0,
+   "knn camera": 5.71,
+   "knn light": 7.0,
+   "knn colour": 7.0,
+   "knn payload": 5.39,
+   "knn calibration": 4.8,
+   "knn start": 7.0
+  },
+  "axes_within_one_rung": [
+   "calibration"
+  ],
+  "drop_at_1cm": 0.39444444444444443,
+  "rate_at_5cm": 0.016666666666666666,
+  "area": {
+   "position": 0.30610021786492375,
+   "rotation": 0.6557734204793028,
+   "camera": 0.5653594771241831,
+   "light": 0.6525054466230937,
+   "colour": 0.4945533769063182,
+   "payload": 0.4400871459694989,
+   "calibration": 0.611111111111111,
+   "start": 0.44880174291939007
+  }
+ }
+}

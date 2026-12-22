@@ -66,7 +66,7 @@ def area(S, out, tag=""):
         for k, p in enumerate(P):
             c = S[p]["axes"].get(a.key)
             if c: y = j + (k - (len(P) - 1) / 2) * .2; ax.plot([100 * v for v in c["area_ci"]], [y, y], color=LOOK[p][1], lw=2, alpha=.45, solid_capstyle="round"); ax.plot(100 * c["area"], y, **{**style(p), "ls": "", "ms": 9})
-    ax.set(yticks=range(len(A)), xlim=(0, 105), ylim=(-.6, len(A) - .4)); ax.set_yticklabels([a.name for a in A], fontsize=12.5, color=INK); ax.set_xticks([0, 25, 50, 75, 100], ["0", "25", "50", "75", "100%"]); ax.grid(axis="x", color=GRID, lw=.8); ax.tick_params(length=0); ax.invert_yaxis(); ax.set_axisbelow(True)
+    ax.set(yticks=range(len(A)), xlim=(0, 128), ylim=(-.6, len(A) - .4)); ax.set_yticklabels([a.name for a in A], fontsize=12.5, color=INK); ax.set_xticks([0, 25, 50, 75, 100, 125], ["0", "25", "50", "75", "100%", "125"]); ax.grid(axis="x", color=GRID, lw=.8); ax.tick_params(length=0); ax.invert_yaxis(); ax.set_axisbelow(True)
     for s in ax.spines.values(): s.set_visible(False)
     F.text(.02, .94, "How much success survives the shift", fontsize=21, fontweight="bold"); F.text(.02, .895, "Mean success over the six shifted settings, as a share of the policy's own unshifted success. Lines are 95% intervals." + tag, fontsize=11, color=SOFT)
     F.legend(handles=[plt.Line2D([], [], label=LOOK[p][0], **{**style(p), "ls": "", "ms": 9}) for p in P], loc="upper left", bbox_to_anchor=(.01, .885), ncol=4, frameon=False, fontsize=11.5, handletextpad=.3)

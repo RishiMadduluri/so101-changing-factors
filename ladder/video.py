@@ -1,6 +1,6 @@
 """Demo video from recorded rollouts, Blender frames and results/summary.json.   python -m ladder.video <storyboard.json> <out.mp4> [every nth frame, for a quick look]
 
-Storyboard: {"clips": "motion.npz", "scenes": [{"axis", "line", "panels": [{"run", "rung", "frames"}]}]}. Every outcome badge is read from the recorded rollout, every number from the results."""
+Storyboard: {"clips": "motion.npz", "scenes": [{"axis", "line", "panels": [{"run", "rung", "frames"}]}]}. Also {"card": ...} text slides and {"film": folder} full-screen Blender shots. Every outcome badge is read from the recorded rollout, every number from the results."""
 import json, subprocess, sys
 from pathlib import Path
 import numpy as np
@@ -52,11 +52,21 @@ def card(lines, n, image=None):
         yield im
 
 
+def film(sc):
+    """A folder of full-size Blender frames with captions that fade in: [text, size, bold, x, y, first frame, last frame]."""
+    F = sorted((ROOT / sc["film"]).glob("*.jpg"))
+    for t in range(len(F) + sc.get("hold", 0)):
+        im = Image.open(F[min(t, len(F) - 1)]).convert("RGB").resize((W, H), Image.LANCZOS); top = Image.new("RGBA", (W, H), (0, 0, 0, 0)); d = ImageDraw.Draw(top)
+        for txt, size, b, x, y, a, z in sc.get("text", []):
+            if a <= t <= z: o = int(255 * min(ease((t - a) / 10), ease((z - t) / 8) if z < len(F) else 1)); d.text((x, y), txt, font=font(size, b), fill=(22, 24, 29, o), anchor="lm")
+        im.paste(top, (0, 0), top); yield im
+
+
 def main(board, out, skip=1):
     B = json.loads((ROOT / board).read_text()); S = json.loads((ROOT / B.get("summary", "results/summary.json")).read_text()); D = np.load(ROOT / B["clips"], allow_pickle=False); D = {k: D[k] for k in D.files if k == "runs" or k.startswith("eye")}
     ff = subprocess.Popen(["ffmpeg", "-v", "error", "-y", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{W}x{H}", "-r", str(FPS / skip), "-i", "-", "-c:v", "libx264", "-crf", "17", "-preset", "medium", "-pix_fmt", "yuv420p", "-movflags", "+faststart", str(ROOT / out)], stdin=subprocess.PIPE); k = 0
     for sc in B["scenes"]:
-        for im in (card([tuple(v) for v in sc["card"]], sc["n"], sc.get("image")) if "card" in sc else scene(sc, S, D)):
+        for im in (card([tuple(v) for v in sc["card"]], sc["n"], sc.get("image")) if "card" in sc else film(sc) if "film" in sc else scene(sc, S, D)):
             if k % skip == 0: ff.stdin.write(im.tobytes())
             k += 1
     ff.stdin.close(); ff.wait(); print(out, f"{k / FPS:.1f} s")
