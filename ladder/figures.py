@@ -7,7 +7,7 @@ import matplotlib.pyplot as plt
 from ladder.axes import AXES
 ROOT = Path(__file__).resolve().parent.parent
 INK, SOFT, GRID = "#16181d", "#6b7280", "#e6e8ec"
-LOOK = dict(act=("ACT", "#257de0"), dp_real=("Diffusion Policy", "#f47230"), dp_aug=("Diffusion Policy, augmented", "#f47230"), knn=("Nearest-neighbor lookup", "#00b894"))   # colour follows the policy everywhere
+LOOK = dict(act=("ACT", "#257de0"), dp_real=("Diffusion Policy", "#f47230"), dp_aug=("Diffusion Policy (with image augmentation)", "#f47230"), knn=("Nearest-neighbor lookup", "#00b894"))   # colour follows the policy everywhere
 CEIL = "Physics ceiling (told where the brick is)"
 UNIT = dict(cm="cm", deg="degrees", x="× brightness", K="kelvin", g="grams", mu="friction")
 plt.rcParams.update({"font.family": ["Helvetica Neue", "Arial", "DejaVu Sans"], "font.size": 11, "text.color": INK, "axes.labelcolor": SOFT, "xtick.color": SOFT, "ytick.color": SOFT, "axes.edgecolor": GRID, "savefig.dpi": 220, "savefig.facecolor": "white"})

@@ -4,16 +4,20 @@
 <p><strong>One centimeter is a lot.</strong> ACT falls from 85% to 46% when the brick sits 1 cm from its trained spot, and to 11% at 2 cm. The arm can still do the task there: the scripted controller succeeds at least 97% of the time.</p>
 <p><strong>The simpler policy bends less.</strong> The lookup policy finds the demo moments that look most like what it sees now and copies them. Unchanged, it is worse than ACT, 57% against 85%. But with the lights at 35% it still succeeds 56% of the time, and ACT 8%. With the arm starting about 15&deg; per joint away from its usual pose, it is 60% against 26%.</p>
 <p><strong>Light fails suddenly.</strong> ACT holds at 60% brightness, then drops 61 points in one step, between 50% and 35%. Everything else wears it down gradually.</p>
-<p><strong>All four of my predictions were wrong.</strong> I expected sudden failures from geometry and gentle ones from lighting, both policies to break in the same places, ACT to tolerate a 1 cm move, and extra weight to matter less than geometry. None of these held.</p>
-<p><strong>Diffusion Policy never succeeded.</strong> I trained one on the same 50 demos. It follows its training demos closely, but scored 0 out of 180 in the simulator, where it stays at its rest pose. A policy that starts at zero has no curve, so it is not in the charts. My best guess is that the simulated camera images throw it off.</p>
+<p><strong>All four predictions were wrong.</strong> Written down before the main run, they said geometry would fail suddenly and lighting gently, both policies would break in the same places, ACT would tolerate a 1 cm move, and extra weight would matter less than geometry. None of these held.</p>
+<h2>Is it the policy, or that one training run?</h2>
+<img class="fig" src="repair.png" alt="Success of four ACT trainings under four of the shifts"><br>
+<p><strong>Luck of the training run is a big part of the score.</strong> The same recipe with a different random seed succeeds 33% of the time in the unchanged scene, not 85%. So the curves above describe one trained policy. They are not a verdict on ACT in general.</p>
+<p><strong>Color training fixed most of the lighting problem.</strong> A version trained with strong random changes in brightness and color starts lower, at 72%. But it gets 68% with the lights at 35%, where the original gets 8%, and 79% in the warmest light, against 21%. It still loses most of its success when the brick moves, down to 44% at 1 cm. And it is one training run, so some of this could be luck.</p>
+<p><strong>Diffusion Policy went from never to usually.</strong> Trained plainly on the same demos, it scored 0 out of 180 in the unchanged scene, where it stays at its rest pose. Trained with standard image augmentation, it scored 162 out of 180.</p>
 <!--METHOD-->
 <p>I trained an ACT policy on 50 real demonstrations with my SO-101 arm. In an earlier project I built a simulated twin of that arm: same cameras, same table, same delays, all fitted to recordings of the real robot. Here I use the twin to change one thing at a time, in seven steps, from "as trained" to well past the breaking point.</p>
 <p>Every policy gets the same 180 starting positions at every step, so differences come from the policy and not from luck of the draw. An attempt counts as a success only if, after the full 15 seconds, the brick is in the bowl and the gripper has let go.</p>
 <p>The gray dashed line is a scripted controller that is told exactly where the brick is. It shows whether the task is still physically possible at that setting. When it stays high and a policy falls, the policy is what broke.</p>
-<p>I wrote down the settings, tests and predictions after a small pilot and before the main run. Later changes are listed in the same document.</p>
+<p>The settings, tests and predictions were written down after a small pilot and before the main run. Later changes are listed in the same document.</p>
 <p>As a check that the lookup policy really looks, I also ran one that replays a typical demo blind. It scored 8 out of 180.</p>
 <!--LIMITS-->
 <p>No real robot ran these tests. The curves show how the policies react to change inside one simulated scene. The real arm could break earlier or later.</p>
 <p>The simulated camera does not adjust its exposure the way a real webcam does, so the lighting curve is probably harsher than real life. Warm light also darkens the picture by up to a quarter, so that curve mixes color and brightness.</p>
-<p>Each trained policy comes from a single training run. Another run of the same recipe could land somewhat higher or lower.</p>
+<p>Each trained policy comes from a single training run, and the repeat above shows how far another run can land. The 95% bands cover luck in the attempts, not luck in training.</p>
 <p>The heavy brick only tests the simulated motors, which do not overheat or sag like real ones.</p>

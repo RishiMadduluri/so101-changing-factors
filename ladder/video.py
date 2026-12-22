@@ -23,7 +23,7 @@ def curve(size, axis, S, upto, mark):
     k = 3; w, h = size; im = Image.new("RGB", (w * k, h * k), "white"); d = ImageDraw.Draw(im, "RGBA"); X = lambda j: (70 + j * (w - 110) / 6) * k; Y = lambda v: (16 + (h - 62) * (1 - v)) * k                        # noqa: E731
     for v in (0, .5, 1): d.line((X(0), Y(v), X(6), Y(v)), fill=LINE, width=k); d.text((X(0) - 14 * k, Y(v)), f"{100 * v:.0f}%", font=font(18 * k), fill=SOFT, anchor="rm")
     for j, x in enumerate(AXIS[axis].rungs): d.text((X(j), (h - 24) * k), label(axis, x, short=True), font=font(19 * k, j in mark), fill=INK if j in mark else SOFT, anchor="mm")
-    for p in [p for p in LOOK if p in S and p != "dp_aug"][::-1]:
+    for p in [p for p in LOOK if p in S][::-1]:
         c = S[p]["axes"][axis]["cells"]; col = LOOK[p][1]; g = np.arange(0, upto + 1e-6, .05); f = lambda key: np.interp(g, range(7), [v[key] for v in c]); xs = [X(v) for v in g]; rgb = tuple(int(col[i:i + 2], 16) for i in (1, 3, 5))    # noqa: E731
         if len(g) > 1: d.polygon([*zip(xs, map(Y, f("hi"))), *list(zip(xs, map(Y, f("lo"))))[::-1]], fill=(*rgb, 34)); d.line([*zip(xs, map(Y, f("rate")))], fill=col, width=4 * k, joint="curve")
         for j in range(int(upto + 1e-6) + 1): r = 7 * k; y = Y(c[j]["rate"]); d.ellipse((X(j) - r, y - r, X(j) + r, y + r), fill=col, outline="white", width=2 * k)
@@ -40,7 +40,7 @@ def scene(sc, S, D, n=150):
             e = rounded(Image.fromarray(D[f"eye{p['run']}"][f]).resize((172, 129), Image.LANCZOS), 12); im.paste(e, (x + 14, 118 + ph - 143), e); d.text((x + 6, 672), (p["who"] + ", " if "who" in p else "") + label(a, AXIS[a].rungs[p["rung"]]), font=font(30, 1), fill=INK, anchor="lm")
             if t >= n - 1: good = info[j][1] == "True"; d.text((x + pw - 6, 672), "in the bowl" if good else info[j][2], font=font(28, 1), fill=OK if good else BAD, anchor="rm")
         im.paste(curve((3 * pw + 2 * gap, 320), a, S, 6 * ease(t / (n * .8)), [p["rung"] for p in P]), (x0, 712)); lx = x0 + 64
-        for p in [p for p in LOOK if p in S and p != "dp_aug"]: d.ellipse((lx, 1047, lx + 14, 1061), fill=LOOK[p][1]); d.text((lx + 22, 1054), LOOK[p][0], font=font(20), fill=SOFT, anchor="lm"); lx += 52 + d.textlength(LOOK[p][0], font=font(20))
+        for p in [p for p in LOOK if p in S]: d.ellipse((lx, 1047, lx + 14, 1061), fill=LOOK[p][1]); d.text((lx + 22, 1054), LOOK[p][0], font=font(20), fill=SOFT, anchor="lm"); lx += 52 + d.textlength(LOOK[p][0], font=font(20))
         d.text((W - x0, 1054), f"Simulation, 3x speed. {'' if 'who' in P[0] else 'Clips show ACT. '}Inset: what the front camera sees.", font=font(20), fill=SOFT, anchor="rm"); yield im
 
 

@@ -21,7 +21,7 @@ def main(src=ROOT / "results/summary.json", out=ROOT / "site/index.html"):
     h = (ROOT / "site/template.html").read_text(); w = (ROOT / "site/words.html").read_text() if (ROOT / "site/words.html").exists() else ""
     for tag in ("LEAD", "FINDINGS", "METHOD", "LIMITS"): m = re.search(rf"<!--{tag}-->(.*?)(?=<!--|\Z)", w, re.S); h = h.replace(f"/*{tag}*/", m[1].strip() if m else "")
     Path(out).write_text(h.replace("/*DATA*/", json.dumps(D, separators=(",", ":"))))
-    for f in ("ladder.png", "robustness.png", "stages_act.png"):
+    for f in ("ladder.png", "robustness.png", "stages_act.png", "repair.png"):
         if (ROOT / "figures" / f).exists(): shutil.copy(ROOT / "figures" / f, ROOT / "site" / f)
 
 

@@ -10,4 +10,4 @@
 | Code, statistics, cluster jobs | Set the rules, gave access to HPC3 | Wrote and ran it |
 | Figures, video, page, text | *(did you edit it?)* | Made them |
 
-The page, the video and the pre-registration say "I" and "my predictions". Keep that only if it is true after your review.
+The page, README and pre-registration are written in the first person ("my checkpoint", "I trained"). Keep that only where it is true after your review.

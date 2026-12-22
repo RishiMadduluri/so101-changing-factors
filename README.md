@@ -22,8 +22,18 @@ How far can you push one thing before a robot policy breaks? This project takes 
 | Start pose | 8.4° per joint | never, up to 30° |
 
 - **All four pre-registered predictions failed** (`results/predictions.json`). Geometry shifts wear ACT down gradually; dimming is the sudden one.
-- **Diffusion Policy scored 0/180 unshifted**, so it has no curve. `ladder/why_dp.py` looks at why.
+- **Diffusion Policy scored 0/180 unshifted when trained plainly, and 162/180 when trained with standard image augmentation.** `ladder/why_dp.py` looks at why the plain one fails.
 - **A blind control scored 8/180**, so the lookup policy's score comes from what it sees.
+
+### Training the same ACT again
+
+![Four ACT trainings under four shifts](figures/repair.png)
+
+- **The same recipe with a new seed scores 59/180 (33%) unshifted, against 153/180 (85%) for my checkpoint.** The main curves describe one trained policy, not ACT in general. The 95% bands cover luck in the attempts, not luck in training.
+- **Wide brightness and color augmentation fixed most of the lighting failure:** 68% against 8% at 0.35 × light, and 79% against 21% at 1700 K. It starts lower, at 72%, and still falls to 44% when the brick moves 1 cm. This is one training run, so some of the difference could be luck.
+- **The prediction for this experiment partly failed** (`results/repair.json`). The augmented version lost less than half as much under dim and warm light, as predicted. But the new-seed run passes that test too, only because it starts so low. The claim that no version changes the position or start-pose curves more than the new seed does failed on one of four checks.
+
+These add 26,460 attempts to the main run.
 
 Payload and calibration also defeat the scripted controller at the far end, so part of those two curves is the arm's limit and not the policy's.
 
@@ -47,6 +57,7 @@ python -m ladder.run --policies act knn oracle --axes all --n 180 --out results/
 python -m ladder.measure 45
 python -m ladder.analyze
 python -m ladder.predictions
+python -m ladder.repair
 python -m ladder.figures
 python -m ladder.page
 ```
