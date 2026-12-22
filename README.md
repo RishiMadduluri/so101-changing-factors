@@ -4,7 +4,7 @@
 
 ![An SO-101 arm attempting the same task under eight kinds of change, each pushed further from left to right](video/intro.gif)
 
-**[Watch the full video (75 seconds)](video/so101-shift-ladder.mp4)**
+**[Watch the full video (75 seconds)](video/so101-changing-factors.mp4)**
 
 I took an ACT policy trained on 50 real SO-101 demonstrations and tested it in a calibrated simulation, changing one thing at a time. **Everything here is simulation.** No real-robot trials were run for this project.
 
