@@ -6,6 +6,7 @@ import argparse, json, os, time
 from concurrent.futures import ProcessPoolExecutor, as_completed
 from multiprocessing import get_context
 from pathlib import Path
+from ladder.stats import lines
 
 W = {}
 STEPS, CHUNK = 450, 100
@@ -45,9 +46,10 @@ if __name__ == "__main__":
     a = argparse.ArgumentParser(); a.add_argument("--policies", nargs="+", default=["act", "knn", "oracle"]); a.add_argument("--axes", nargs="+", default=["all"]); a.add_argument("--n", type=int, default=90); a.add_argument("--first", type=int, default=0); a.add_argument("--out", default="results/ladder"); a.add_argument("--workers", type=int, default=4); a.add_argument("--values", type=float, nargs="*", help="pilot only: try these settings on the one given axis"); a = a.parse_args()
     os.nice(10); out = Path(__file__).resolve().parent.parent / a.out; out.mkdir(parents=True, exist_ok=True); t0 = time.time()
     C = [(p, a.axes[0], x, None) for p in a.policies for x in a.values] if a.values else cells(a.policies, a.axes); done = set()
-    for f in out.glob("*.jsonl"): done |= {(r["policy"], r["axis"], r["x"], r["i"]) for r in map(json.loads, f.open())}
+    for f in out.glob("*.jsonl"): done |= {(r["policy"], r["axis"], r["x"], r["i"]) for r in lines(f)}
     J = [j for i in range(a.first, a.first + a.n) for p, ax, x, _ in C if (j := (p, ax, x, i)) not in done]; print(len(J), "rollouts to do", flush=True)
     files = {p: open(out / f"{p}.jsonl", "a", buffering=1) for p in a.policies}
+    for f in files.values(): f.write("\n")                                          # closes a line cut off by a killed job
     with ProcessPoolExecutor(a.workers, get_context("spawn"), init, (a.policies,)) as ex:
         for k, fu in enumerate(as_completed([ex.submit(job, j) for j in J]), 1):
             r = fu.result(); files[r["policy"]].write(json.dumps(r) + "\n")

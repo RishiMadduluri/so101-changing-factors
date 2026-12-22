@@ -15,7 +15,10 @@ class ACT:
     """My ACT checkpoint: 52M-parameter transformer trained for 25,000 steps on the 50 real demos."""
     def __init__(self):
         from evaluate import Policy
-        self.p = Policy(ACT_PATH, DEVICE)
+        self.p = Policy(ACT_PATH, DEVICE); f = self.p.net.predict_action_chunk
+        def one(b):                                                                  # batched ACT on Apple's GPU (MPS) silently returns wrong joint commands, up to 29 deg off
+            assert DEVICE != "mps" or b["observation.state"].shape[0] == 1, "ACT on MPS must run one observation at a time"; return f(b)
+        self.p.net.predict_action_chunk = one
     def start(self, world): pass
     def __call__(self, x, front, wrist): return self.p.chunk(x, front, wrist)
 
@@ -48,6 +51,7 @@ class Diffusion:
         from lerobot.configs.policies import PreTrainedConfig
         from lerobot.policies import make_pre_post_processors
         from lerobot.policies.diffusion.modeling_diffusion import DiffusionPolicy
+        DEVICE = "cpu" if globals()["DEVICE"] == "mps" else globals()["DEVICE"]        # its image encoder always sees a batch (2 frames x 2 cameras), so keep it off MPS
         c = PreTrainedConfig.from_pretrained(path); c.device = DEVICE; self.net = DiffusionPolicy.from_pretrained(path, config=c).to(DEVICE).eval(); self.c = c
         self.pre, self.post = make_pre_post_processors(c, path, preprocessor_overrides={"device_processor": {"device": DEVICE}})
     def start(self, world): self.w = world; torch.manual_seed(world.trial["seed"])

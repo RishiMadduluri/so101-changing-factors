@@ -12,13 +12,13 @@ cat <<S
 #SBATCH --requeue
 #SBATCH -o /pub/%u/so101-shift-ladder/logs/%x_%a.out
 module load miniconda3/23.5.2; . ~/.mycondainit-23.5.2; conda activate lerobot; set -o pipefail
-L=/pub/\$USER/so101-shift-ladder; SRC=/pub/\$USER/so101-sim2real; P=\$L/code_\${SLURM_ARRAY_JOB_ID:-\$SLURM_JOB_ID}_\${SLURM_ARRAY_TASK_ID:-0}; mkdir -p \$P \$L/data \$L/runs; cd \$P
+L=/pub/\$USER/so101-shift-ladder; SRC=/pub/\$USER/so101-sim2real; P=\$L/code_\${SLURM_ARRAY_JOB_ID:-\$SLURM_JOB_ID}_\${SLURM_ARRAY_TASK_ID:-0}_\${SLURM_RESTART_COUNT:-0}; mkdir -p \$P \$L/data \$L/runs; cd \$P
 base64 -d <<'C' | tar xz
 $CODE
 C
 export MUJOCO_GL=\${MUJOCO_GL:-egl} EGL_PLATFORM=surfaceless PYTHONPATH=\$P:\$SRC/pylibs2:\$L/pylibs PYTHONDONTWRITEBYTECODE=1 PYTHONUNBUFFERED=1 OMP_NUM_THREADS=\${SLURM_CPUS_PER_TASK:-1} HF_HUB_OFFLINE=1 LADDER_DEVICE=\${LADDER_DEVICE:-cpu} SO101_DATA=\$SRC/realhf
 export ACT_CKPT=/pub/\$USER/runs/outputs/train/act_so101_block_in_bowl/checkpoints/025000/pretrained_model CKPT_DP_REAL=\$L/train/dp_real/checkpoints/last/pretrained_model CKPT_DP_AUG=\$L/train/dp_aug/checkpoints/last/pretrained_model
-mkdir -p twin_snapshot/{results,data}; ln -s \$SRC/code/assets twin_snapshot/assets; cp \$SRC/code/data/{brick_start.npy,tracks_front.npz} twin_snapshot/data/; cp \$SRC/code/results/{camera_front,camera_wrist,sysid,table,replay}.json twin_snapshot/results/; ln -s \$L/data data; echo "=== \$(date) \$(hostname) $STAGE $*"
+mkdir -p twin_snapshot/{results,data}; ln -sfn \$SRC/code/assets twin_snapshot/assets; cp \$SRC/code/data/{brick_start.npy,tracks_front.npz} twin_snapshot/data/; cp \$SRC/code/results/{camera_front,camera_wrist,sysid,table,replay}.json twin_snapshot/results/; ln -sfn \$L/data data; echo "=== \$(date) \$(hostname) $STAGE $*"
 S
 case $STAGE in
 setup) cat <<'S'
@@ -28,7 +28,7 @@ time python -m ladder.run --policies act knn oracle --axes none --n 3 --first 10
 S
 ;;
 run) cat <<S
-F=\$(($3 + SLURM_ARRAY_TASK_ID * $2)); O=\$L/runs/$1/\$SLURM_ARRAY_TASK_ID; mkdir -p \$O runs; ln -s \$O runs/out
+F=\$(($3 + SLURM_ARRAY_TASK_ID * $2)); O=\$L/runs/$1/\$SLURM_ARRAY_TASK_ID; mkdir -p \$O runs; ln -sfn \$O runs/out
 python -m ladder.run --policies $4 --axes ${5:-all} --n $2 --first \$F --workers 1 --out runs/out 2>&1 | grep -v "^WARN"; rm -rf \$P
 S
 ;;

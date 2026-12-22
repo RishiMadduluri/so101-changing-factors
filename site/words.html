@@ -1,0 +1,12 @@
+<!--LEAD-->
+<!--FINDINGS-->
+<!--METHOD-->
+<p>I trained an ACT policy on 50 real demonstrations with my SO-101 arm. In an earlier project I built a simulated twin of that arm: same cameras, same table, same delays, all fitted to recordings of the real robot. Here I use the twin to change one thing at a time, in seven steps, from "as trained" to well past the breaking point.</p>
+<p>Every policy gets the same 180 starting positions at every step, so differences come from the policy and not from luck of the draw. An attempt counts as a success only if, after the full 15 seconds, the brick is in the bowl and the gripper has let go.</p>
+<p>The gray dashed line is a scripted controller that is told exactly where the brick is. It shows whether the task is still physically possible at that setting. When it stays high and a policy falls, the policy is what broke.</p>
+<p>I wrote down the settings, tests and predictions after a small pilot and before the main run.</p>
+<!--LIMITS-->
+<p>No real robot ran these tests. The curves show how the policies react to change inside one simulated scene. The real arm could break earlier or later.</p>
+<p>The simulated camera does not adjust its exposure the way a real webcam does, so the lighting curve is probably harsher than real life. Warm light also darkens the picture by up to a quarter, so that curve mixes colour and brightness.</p>
+<p>Each trained policy comes from a single training run. Another run of the same recipe could land somewhat higher or lower.</p>
+<p>The heavy brick only tests the simulated motors, which do not overheat or sag like real ones.</p>

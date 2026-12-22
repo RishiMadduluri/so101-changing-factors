@@ -37,8 +37,15 @@ def cluster_boot(f, i, B=2000, seed=0):
     v = [f(np.concatenate([ix[j] for j in r.integers(0, len(ix), len(ix))])) for _ in range(B)]; return [float(x) for x in np.nanpercentile(v, [2.5, 97.5])]
 
 
+def lines(f):
+    """Rollouts in a result file. A line cut off when a job was killed is skipped, and that rollout is simply run again."""
+    for l in open(f):
+        try: yield json.loads(l)
+        except json.JSONDecodeError: pass
+
+
 def load(folder="results/ladder"):
     root = Path(__file__).resolve().parent.parent / folder; R = {}
     for f in root.rglob("*.jsonl"):
-        for r in map(json.loads, f.open()): R.setdefault((r["policy"], r["axis"], float(r["x"])), {})[r["i"]] = r
+        for r in lines(f): R.setdefault((r["policy"], r["axis"], float(r["x"])), {})[r["i"]] = r
     return R
