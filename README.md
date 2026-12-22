@@ -1,6 +1,6 @@
 # SO-101 Shift Ladder
 
-How far can you push one thing before a robot policy breaks? This project takes an ACT policy trained on 50 real SO-101 demonstrations and tests it in a calibrated simulation while one factor changes at a time: brick position, brick rotation, camera angle, lighting, light colour, added payload, calibration error and start pose.
+How far can you push one thing before a robot policy breaks? This project takes an ACT policy trained on 50 real SO-101 demonstrations and tests it in a calibrated simulation while one factor changes at a time: brick position, brick rotation, camera angle, lighting, light color, added payload, calibration error and start pose.
 
 **Everything here is simulation.** No real-robot trials were run for this project.
 
@@ -8,7 +8,7 @@ How far can you push one thing before a robot policy breaks? This project takes 
 
 ## Results
 
-26,460 simulated attempts: 180 for each of 49 settings, for ACT, a nearest-neighbour lookup policy, and a scripted controller that is told where the brick is (the physics ceiling). Shifts where success first falls to half of the policy's own unshifted rate:
+26,460 simulated attempts: 180 for each of 49 settings, for ACT, a nearest-neighbor lookup policy, and a scripted controller that is told where the brick is (the physics ceiling). Shifts where success first falls to half of the policy's own unshifted rate:
 
 | Shift | ACT (85% unshifted) | Lookup (57% unshifted) |
 |---|---|---|
@@ -16,7 +16,7 @@ How far can you push one thing before a robot policy breaks? This project takes 
 | Brick rotation | 35° | never, up to 45° |
 | Camera angle | 23° | 32° |
 | Lighting | 0.44 × brightness | never, down to 0.2 × |
-| Light colour | 3100 K | never, down to 1700 K |
+| Light color | 3100 K | never, down to 1700 K |
 | Added payload | 520 g | 910 g |
 | Calibration error | 8.7° | 11.4° |
 | Start pose | 8.4° per joint | never, up to 30° |

@@ -5,8 +5,8 @@ from ladder.axes import AXES
 from ladder.figures import LOOK
 from ladder.labels import label
 ROOT = Path(__file__).resolve().parent.parent
-M = dict(position=("nearest_demo_mm", "Brick centre is {:.0f} mm from the nearest demo placement, on average."), rotation=("yaw_gap_deg", "Brick is turned {:.0f}° from its demo angle, on average."), camera=("camera_mm", "Camera has travelled {:.0f} mm, still aimed at the same spot."),
-         light=("front_brightness", "Mean camera brightness is {:.0f} out of 255."), colour=("delta_e", "Average image colour differs from the original by {:.0f} ΔE. About 2 is the smallest difference people notice."), start=("fingertip_mm", "Fingertips start {:.0f} mm from their usual place, on average."))
+M = dict(position=("nearest_demo_mm", "Brick center is {:.0f} mm from the nearest demo placement, on average."), rotation=("yaw_gap_deg", "Brick is turned {:.0f}° from its demo angle, on average."), camera=("camera_mm", "Camera has travelled {:.0f} mm, still aimed at the same spot."),
+         light=("front_brightness", "Mean camera brightness is {:.0f} out of 255."), colour=("delta_e", "Average image color differs from the original by {:.0f} ΔE. About 2 is the smallest difference people notice."), start=("fingertip_mm", "Fingertips start {:.0f} mm from their usual place, on average."))
 
 
 def measured(a, k, c):

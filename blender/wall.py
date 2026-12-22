@@ -5,7 +5,7 @@ import math, os, sys
 import bpy, numpy as np
 from mathutils import Quaternion, Vector
 a = sys.argv[sys.argv.index("--") + 1:]; D = np.load(a[0]); OUT = a[1]; K = dict(frames="0:450:3", size="1920x1080", samples="32", cam="wide", total="150"); K |= dict(x.split("=") for x in a[2:]); os.makedirs(OUT, exist_ok=True)
-ROWS = ["Brick position", "Brick rotation", "Camera angle", "Lighting", "Light colour", "Added payload", "Calibration error", "Start pose"]; LIGHT = (1, .85, .7, .6, .5, .35, .2); KELVIN = (6500, 5000, 4000, 3200, 2600, 2100, 1700); PX, PY = .60, .60
+ROWS = ["Brick position", "Brick rotation", "Camera angle", "Lighting", "Light color", "Added payload", "Calibration error", "Start pose"]; LIGHT = (1, .85, .7, .6, .5, .35, .2); KELVIN = (6500, 5000, 4000, 3200, 2600, 2100, 1700); PX, PY = .60, .60
 bpy.ops.wm.read_factory_settings(use_empty=True); S = bpy.context.scene; W, H = map(int, K["size"].split("x")); S.render.resolution_x, S.render.resolution_y = W, H
 for e in ("BLENDER_EEVEE_NEXT", "BLENDER_EEVEE"):
     try: S.render.engine = e; break
@@ -40,7 +40,7 @@ N = len(D["runs"]); CX, CY = .155, -.085; cells = []                            
 for j in range(56):
     r, c = divmod(j, 7); run = j if N >= 56 else j % N; ox, oy = c * PX, -r * PY; base = np.array([.80, .815, .84])
     if ROWS[r] == "Lighting": base = base * LIGHT[c]
-    if ROWS[r] == "Light colour": base = np.clip(base * kelvin(KELVIN[c]), 0, 1)
+    if ROWS[r] == "Light color": base = np.clip(base * kelvin(KELVIN[c]), 0, 1)
     objs = []
     for me, _ in ME: o = bpy.data.objects.new("p", me); S.collection.objects.link(o); o.rotation_mode = "QUATERNION"; objs.append(o)
     cells.append(dict(o=objs, off=np.array([ox - CX, oy - CY, 0]), pos=D[f"pos{run}"], quat=D[f"quat{run}"], ok=str(D["runs"][run]).split("|")[1] == "True", col=tile(ox, oy, base), base=base))
@@ -62,7 +62,7 @@ def camera(u):
 S.render.image_settings.file_format = "JPEG"; S.render.image_settings.quality = 95
 lo, hi, st = map(int, K["frames"].split(":")); GOOD, BAD = np.array([.10, .36, .78]), np.array([.92, .50, .06])
 for f in range(lo, hi, st):
-    p = f"{OUT}/{f // 3:04d}.jpg"; g = min(f, 449)
+    p = f"{OUT}/{(f - lo) // st:04d}.jpg"; g = min(f, 449)
     if os.path.exists(p): continue
     for q in cells:
         e = ease((f - 438) / 30); q["col"].default_value = (*(q["base"] * (1 - e) + (GOOD if q["ok"] else BAD) * e), 1)
