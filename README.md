@@ -39,14 +39,14 @@ Payload and calibration also wear down the scripted controller, so those two cur
 
 | Path | What it is |
 |---|---|
-| `PREREGISTRATION.md` | Settings, tests and predictions, committed before the main run |
+| [`docs/PREREGISTRATION.md`](docs/PREREGISTRATION.md) | Settings, tests and predictions, committed before the main run |
 | `ladder/` | The shifts, the policies, the runner, the statistics and the figures |
 | `blender/` | Renders of recorded rollouts for the video |
 | `cluster/` | Slurm scripts (HPC3) for the rollouts and for Diffusion Policy training |
 | `results/` | Every rollout outcome, the measured shift sizes and the summary |
 | `site/` | The project page. Open `site/index.html` |
 | `video/` | The demo video |
-| `twin_snapshot/` | Pinned copy of the twin from my `so101-sim2real` project |
+| `twin_snapshot/` | Pinned copy of the twin from my `so101-sim2real` project. Its origin is in [`docs/TWIN_SNAPSHOT.md`](docs/TWIN_SNAPSHOT.md) |
 
 ## Run it again
 

@@ -1,4 +1,4 @@
-"""Interval and test helpers (see PREREGISTRATION.md)."""
+"""Interval and test helpers (see docs/PREREGISTRATION.md)."""
 import json
 from math import comb
 from pathlib import Path

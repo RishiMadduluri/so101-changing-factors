@@ -1,4 +1,4 @@
-"""The three ACT retrainings: scores the prediction in PREREGISTRATION.md "Changes" -> results/repair.json, and draws figures/repair.   python -m ladder.repair"""
+"""The three ACT retrainings: scores the prediction in docs/PREREGISTRATION.md "Changes" -> results/repair.json, and draws figures/repair.   python -m ladder.repair"""
 import json
 from pathlib import Path
 import numpy as np
